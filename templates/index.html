@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical Insurance Cost Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏥 Medical Insurance Cost Predictor</h1>
+            <p>Get an estimate of your annual medical insurance costs based on your demographic and lifestyle information.</p>
+        </header>
+
+        <main>
+            <div class="form-container">
+                <form id="predictionForm">
+                    <div class="form-group">
+                        <label for="age">Age:</label>
+                        <input type="number" id="age" name="age" min="0" max="120" required>
+                        <span class="error" id="age-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="sex">Sex:</label>
+                        <select id="sex" name="sex" required>
+                            <option value="">Select Sex</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                        </select>
+                        <span class="error" id="sex-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="bmi">BMI (Body Mass Index):</label>
+                        <input type="number" id="bmi" name="bmi" min="10" max="60" step="0.1" required>
+                        <span class="hint">Normal BMI range: 18.5 - 24.9</span>
+                        <span class="error" id="bmi-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="children">Number of Children:</label>
+                        <input type="number" id="children" name="children" min="0" max="20" required>
+                        <span class="error" id="children-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="smoker">Smoking Status:</label>
+                        <select id="smoker" name="smoker" required>
+                            <option value="">Select Smoking Status</option>
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                        <span class="error" id="smoker-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="region">Region:</label>
+                        <select id="region" name="region" required>
+                            <option value="">Select Region</option>
+                            <option value="northeast">Northeast</option>
+                            <option value="northwest">Northwest</option>
+                            <option value="southeast">Southeast</option>
+                            <option value="southwest">Southwest</option>
+                        </select>
+                        <span class="error" id="region-error"></span>
+                    </div>
+
+                    <button type="submit" id="predictBtn">Predict Insurance Cost</button>
+                </form>
+            </div>
+
+            <div class="result-container" id="resultContainer" style="display: none;">
+                <div class="result-card">
+                    <h2>💰 Prediction Result</h2>
+                    <div class="prediction-amount" id="predictionAmount"></div>
+                    <p class="prediction-message" id="predictionMessage"></p>
+                    <button type="button" id="newPredictionBtn" class="secondary-btn">Make Another Prediction</button>
+                </div>
+            </div>
+
+            <div class="loading" id="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Calculating your insurance cost...</p>
+            </div>
+
+            <div class="error-container" id="errorContainer" style="display: none;">
+                <div class="error-card">
+                    <h3>❌ Error</h3>
+                    <p id="errorMessage"></p>
+                    <button type="button" id="dismissErrorBtn" class="secondary-btn">Dismiss</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Machine Learning | Random Forest Regression Model</p>
+            <p class="disclaimer">This is an estimate based on historical data and should not be considered as actual insurance pricing.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+venv/
+.venv/
+env/
+ENV/
+.env/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+.virtual_documents/
+models/
+run_report.html
